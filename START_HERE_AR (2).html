@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دليل مشروع التخرج — Hazard Atlas 3D v1.6.8</title>
+  <style>
+    :root {
+      --bg: #09131c;
+      --card-bg: #112230;
+      --accent: #6ee7b7;
+      --accent-dim: #34d399;
+      --border: #234052;
+      --text: #e2eef5;
+      --text-muted: #9bb7c7;
+      --code-bg: #081a26;
+      --tag-bg: #193847;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, -apple-system, sans-serif;
+      line-height: 1.9;
+    }
+    main {
+      max-width: 920px;
+      padding: 60px 24px;
+      margin: auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      margin: 16px 0 8px;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+    .lead {
+      font-size: 19px;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+    }
+    h2 {
+      font-size: 24px;
+      color: var(--accent);
+      margin-top: 45px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    h3 {
+      font-size: 19px;
+      color: #bbf7d0;
+      margin-top: 25px;
+    }
+    .box {
+      padding: 24px 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-bg);
+      margin: 25px 0;
+    }
+    .box-success {
+      border-color: #059669;
+      background: #064e3b26;
+    }
+    code {
+      direction: ltr;
+      unicode-bidi: embed;
+      background: var(--code-bg);
+      color: #93c5fd;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 14.5px;
+    }
+    pre {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      padding: 16px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      color: #93c5fd;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 20px 0;
+      font-size: 15px;
+    }
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      text-align: right;
+    }
+    th {
+      background: var(--tag-bg);
+      color: var(--accent);
+    }
+    ul, ol {
+      padding-right: 25px;
+    }
+    li {
+      margin: 10px 0;
+    }
+    .metric-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: Consolas, monospace;
+      background: #1e3a47;
+      color: #a7f3d0;
+    }
+  
+    a {color:var(--accent)}
+    .credits {border-right:3px solid var(--accent);padding:12px 20px;margin:24px 0;background:var(--card-bg);border-radius:8px}
+    .table-wrap {overflow-x:auto} td {vertical-align:top} code {display:inline-block;max-width:100%;overflow-wrap:anywhere} .lead {margin-bottom:20px}
+  </style>
+</head>
+<body><main>
+<span class="badge">GRADUATION RESEARCH PLATFORM · V1.6.8</span>
+<h1>منصة محاكاة الكوارث الطبيعية ثلاثية الأبعاد<br><span dir="ltr">Hazard Atlas 3D</span></h1>
+<p class="lead" dir="ltr">A Physics-Based Computational Framework for Multi-Hazard Simulation and Interactive 3D Geospatial Analysis</p>
+<div class="credits"><small>تطوير وإعداد · Developed by</small><h3 style="margin:4px 0">جود العسيري ورزان باسودان</h3><div dir="ltr" lang="en" style="font-weight:600;margin:4px 0 10px">Joud AL-Asiri &amp; Razan Basudan</div>تخصص الفيزياء الحاسوبية · جامعة الإمام عبدالرحمن بن فيصل<br>مشروع التخرج · 2026–2027</div>
+<p>منصة بحثية تعليمية تجمع بين النمذجة الفيزيائية والحوسبة العلمية والتحليل الجغرافي ثلاثي الأبعاد لمحاكاة الزلازل والتسونامي والعواصف الرملية والأعاصير المدارية والقمعية، باستخدام تضاريس جغرافية وبيانات مرجعية بحسب السيناريو وتوافر البيانات.</p>
+<div class="box box-success"><h3 style="margin-top:0">تشغيل المشروع</h3><ol><li>افتح مجلد المشروع الحالي.</li><li>في Windows شغّل <code>start_windows.bat</code> بالنقر المزدوج.</li><li>انتظر تجهيز البيئة وفتح المتصفح على <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a>.</li><li>اترك نافذة التشغيل مفتوحة أثناء الاستخدام. للإيقاف اضغط <code>Ctrl+C</code>.</li></ol></div>
+<h2>01 · النماذج الفيزيائية والمعادلات الحاكمة</h2>
+<div class="table-wrap"><table><thead><tr><th>الخطر الطبيعي</th><th>النموذج الفيزيائي</th><th>العلاقات الأساسية</th></tr></thead><tbody>
+<tr><td>الزلازل<br>Earthquake</td><td>نموذج BSSA14 لتقدير وسيط الحركة الأرضية على صخر مرجعي، مع نبضة Ricker تمثيلية.</td><td><code>log₁₀ M₀ = 1.5 Mw + 9.05</code><br><code>ln Y = Fₑ + Fₚ + Fₛ</code></td></tr>
+<tr><td>التسونامي<br>Tsunami</td><td>تشوه قاع البحر وفق Okada ومعادلات المياه الضحلة الخطية على شبكة Arakawa C-grid.</td><td><code>∂η/∂t = −∇·(H u)</code><br><code>∂u/∂t = −g∇η</code><br><code>c = √(gH)</code></td></tr>
+<tr><td>العواصف الرملية<br>Dust Storm</td><td>انتقال وانتشار غاوسي ثلاثي الأبعاد مع الترسيب الجاذبي وفقد الكتلة السطحي المبسط.</td><td><code>vₛ = (ρₚ−ρₐ)gdₚ²C꜀/(18μ)</code><br><code>σ²(t) = σ₀² + 2Kt</code><br><code>M(t) = M₀ exp(−λt)</code></td></tr>
+<tr><td>الأعاصير المدارية<br>Tropical Cyclone</td><td>نموذج Holland للرياح والضغط مع تأثير كوريوليس وإجهاد الرياح والمد العاصفي.</td><td><code>Δp = ρe(Vmax² + |f|Rmax Vmax)/B</code><br><code>Δη = Δp/(ρw g)</code></td></tr>
+<tr><td>الأعاصير القمعية<br>Tornado</td><td>دوامة بارامترية بتوزيع غاوسي، مع حركة انتقالية وتدفق شعاعي وصاعد وتوازن سيكلوستروفي.</td><td><code>q = (r/R꜀)²</code><br><code>Vθ = Vmax(r/R꜀) exp((1−q)/2)</code><br><code>dp/dr = ρVθ²/r</code></td></tr>
+</tbody></table></div>
+<h2>02 · إعدادات المحاكاة والتحليل</h2><p>يمكن اختيار الموقع الجغرافي ونوع الكارثة وتعديل المدخلات الفيزيائية بحسب النموذج، ثم تشغيل المحاكاة واستكشاف النتائج. تعرض نافذة <b>Model Notes</b> المعادلات والباراميترز ووحداتها وافتراضات النموذج ومراجعه.</p>
+<table><tr><th>النموذج</th><th>أمثلة للباراميترز</th><th>المدة الافتراضية</th></tr><tr><td>الزلازل</td><td>المقدار الزلزالي، العمق، هندسة المصدر</td><td>دقيقتان</td></tr><tr><td>التسونامي</td><td>المقدار، الانزلاق، اتجاه الصدع وميله</td><td>120 دقيقة</td></tr><tr><td>الغبار</td><td>سرعة الرياح، قطر الجسيمات، معامل الانتشار، كتلة المصدر</td><td>360 دقيقة</td></tr><tr><td>الإعصار المداري</td><td>سرعة الرياح القصوى، نصف قطرها، مسار الحركة</td><td>720 دقيقة</td></tr><tr><td>الإعصار القمعي</td><td>سرعة الرياح، نصف قطر الدوامة، الحركة الانتقالية</td><td>15 دقيقة</td></tr></table>
+<h2>03 · التحقق العلمي وحدود النموذج</h2><div class="box"><p>يطبق محلل المياه الضحلة شرط الاستقرار العددي <code>CFL ≤ 0.68</code>. تتضمن مراجعات المشروع اختبارات أولية لسلوك الحركة الأرضية وكتلة الغبار، وحالات تاريخية مرجعية للمقارنة مع الرصد حيث يتوفر.</p><p>لم يكتمل التحقق الشامل من جميع السيناريوهات أو تقارب الشبكات أو المطابقة الميدانية. المنصة تعليمية بحثية وليست نظام إنذار أو تنبؤ تشغيلي. بعض العناصر ثلاثية الأبعاد تمثيلات بصرية وليست حلولًا كاملة لمعادلات الموائع ثلاثية الأبعاد.</p><pre>python -m unittest discover tests -v</pre></div>
+<h2>04 · البيانات والمراجع العلمية</h2><ul><li><a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a> — التضاريس والأعماق.</li><li><a href="https://earthquake.usgs.gov/data/comcat/">USGS ComCat</a> — بيانات الزلازل.</li><li><a href="https://sgs.gov.sa/">Saudi Geological Survey</a> — مرجع جيولوجي.</li><li><a href="https://www.ncei.noaa.gov/products/international-best-track-archive">NOAA IBTrACS</a> — مسارات الأعاصير التاريخية.</li><li><a href="https://cds.climate.copernicus.eu/">Copernicus ERA5</a> — مرجع للبيانات الجوية.</li><li><a href="https://gibs.earthdata.nasa.gov/">NASA GIBS</a> — الصور الجغرافية المرجعية.</li></ul><p>المراجع الفيزيائية: Okada (1985)، Holland (1980)، Boore et al. (2014)، Hanks &amp; Kanamori (1979)، Wells &amp; Coppersmith (1994)، ونظرية ترسيب Stokes. تُراجع تفاصيل الترخيص والإسناد في <code>THIRD_PARTY.md</code>.</p>
+<h2>05 · أدوات وتقنيات التطوير</h2><table><tr><th>الأداة</th><th>الدور</th></tr><tr><td>Python / NumPy</td><td>الحسابات العلمية والمحركات الفيزيائية.</td></tr><tr><td>HTML / CSS / JavaScript</td><td>الواجهة التفاعلية وعرض النتائج.</td></tr><tr><td>Google Antigravity / Gemini</td><td>أدوات مساعدة في تطوير الأكواد والمحاكاة ومراجعتها.</td></tr><tr><td>Google Maps</td><td>أداة مساعدة للاستكشاف الجغرافي وتحديد المواقع.</td></tr></table><p>الأدوات المساعدة ليست بديلًا عن المراجع الفيزيائية أو التحقق العلمي.</p>
+<h2>06 · تصدير النتائج</h2><p>تتيح خاصية <b>Export Run</b> حفظ مخرجات المحاكاة وإعداداتها وبياناتها الوصفية بحسب السيناريو، بما يدعم إعادة التحليل والمقارنة.</p><ul><li><code>scenario.json</code> — إعدادات السيناريو.</li><li><code>metadata.json</code> و <code>provenance.json</code> — البيانات الوصفية والمصادر والافتراضات.</li><li><code>results.npz</code> — المصفوفات العددية.</li><li><code>stations.csv</code> — بيانات المحطات الافتراضية عند توفرها.</li></ul>
+<hr style="border-color:var(--border);margin:40px 0"><p style="text-align:center;color:var(--text-muted)">Hazard Atlas 3D · Version 1.6.8<br>تم التطوير بواسطة جود العسيري ورزان باسودان<br><span dir="ltr" lang="en">Developed by Joud AL-Asiri &amp; Razan Basudan · Computational Physics</span><br>Imam Abdulrahman Bin Faisal University</p></main></body></html>

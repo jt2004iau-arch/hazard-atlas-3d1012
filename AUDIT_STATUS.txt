@@ -1,0 +1,9 @@
+Hazard Atlas 3D 1.6.4 — revision notes
+- Shared illustrative severity classification for reports and interface; no risk percentages.
+- Reports use actual model diagnostics, remove fabricated run-up, ETA, visibility, cyclone surge and damage claims from physical tables.
+- Tornado sampled threshold area and under-resolution warning added; regional reach remains heuristic, not a damage map.
+- Historical context is not observational validation; reference data remain exportable.
+- PDF export isolates browser profile, catches timeout and falls back to HTML; optional WeasyPrint used for Linux test.
+- Cache includes solver, source and benchmark settings. Windows virtual environment and scratch files excluded.
+- Tests: 80/81 pass; Tohoku peak comparison fails (1.35055 m error versus 1.2 m threshold), unchanged from input. Do not claim validation. Five default-center 41-grid 10-minute simulations and PDF (WeasyPrint), Excel, CSV exports passed. Windows Edge and interactive browser not tested here.
+- Remaining limitations: fixed tsunami domain; simplified dust deposition; coarse tornado grid; uncalibrated PGA; heuristic regional reach; source citations and original academic document not independently verified or rewritten. No operational forecast or safety use.
