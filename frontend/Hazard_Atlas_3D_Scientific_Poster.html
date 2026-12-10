@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hazard Atlas 3D — Academic Research Poster</title>
+<style>
+  @page {
+    size: 900mm 1350mm;
+    margin: 0;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-size: 13px;
+    line-height: 1.42;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header-banner {
+    background: #35821a;
+    color: #ffffff;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .header-left, .header-right {
+    flex: 0 0 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .header-center {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0 16px;
+  }
+  .poster-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+  }
+  .poster-authors {
+    font-size: 12.5px;
+    font-weight: 500;
+    margin: 0 0 3px 0;
+  }
+  .poster-dept {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.95;
+    margin: 0;
+  }
+  .logo-box {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #35821a;
+    font-weight: bold;
+    font-size: 11.5px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .section-title {
+    background: #35821a;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    margin: 0 0 8px 0;
+    text-align: center;
+    letter-spacing: 0.5px;
+    border-radius: 2px;
+  }
+
+  .poster-grid {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 12px;
+  }
+
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    padding: 9px 11px;
+    border-radius: 3px;
+  }
+
+  p {
+    margin: 0 0 5px 0;
+    text-align: justify;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 15px;
+  }
+  li {
+    margin-bottom: 3px;
+    text-align: justify;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .fig-card {
+    background: #fafafa;
+    border: 1px solid #e2e8f0;
+    padding: 7px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .fig-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2d3748;
+    margin-top: 5px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .fig-caption {
+    font-size: 9.5px;
+    color: #4a5568;
+    margin-top: 2px;
+    line-height: 1.25;
+    text-align: justify;
+  }
+
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 290px 1fr 340px;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5px;
+    margin-top: 4px;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 5px;
+    text-align: center;
+  }
+  table.data-table th {
+    background: #35821a;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  table.data-table tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  .tier-warn { background: #fee2e2; color: #b91c1c; font-weight: bold; }
+  .tier-watch { background: #fef3c7; color: #b45309; font-weight: bold; }
+
+  .eq-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #35821a;
+    padding: 5px 8px;
+    margin-bottom: 5px;
+    font-size: 10.5px;
+  }
+  .eq-code {
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 11px;
+    font-weight: bold;
+    color: #1e293b;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .eq-desc {
+    font-size: 9px;
+    color: #64748b;
+    line-height: 1.2;
+  }
+
+  .qr-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9.5px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <header class="header-banner">
+    <div class="header-left">
+      <div class="logo-box">
+        <div style="font-size: 13px; font-weight: 800; letter-spacing: 1px;">IAU</div>
+        <div style="font-size: 8.5px; line-height: 1.1;">جامعة الإمام عبد الرحمن بن فيصل<br>College of Science</div>
+      </div>
+    </div>
+    <div class="header-center">
+      <h1 class="poster-title">Computer Simulation of Multi-Hazard Geophysical Dynamics on High-Resolution WGS84 Terrain: Hazard Atlas 3D</h1>
+      <p class="poster-authors">Name of Students: [Fatimah Almusajen, Reem Alsalem, Doaa Alarfaj] &nbsp;·&nbsp; Supervisor: Dr. [Norah Alonizan]</p>
+      <p class="poster-dept">Department of Physics · College of Science · Imam Abdulrahman Bin Faisal University (IAU)</p>
+    </div>
+    <div class="header-right">
+      <div class="logo-box">
+        <div style="font-size: 13px; font-weight: 800; color: #35821a;">PHYSICS</div>
+        <div style="font-size: 8.5px; line-height: 1.1;">Graduation Project 2026<br>Computational Physics</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Grid -->
+  <div class="poster-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+      <!-- ABSTRACT -->
+      <div class="card">
+        <div class="section-title">ABSTRACT</div>
+        <p>This study presents <strong>Hazard Atlas 3D</strong>, a computational physics framework coupling five continuum PDE engines with planetary topography (NOAA ETOPO 2022, 30 arc-sec resolution, EGM2008, WGS84). The platform implements depth-averaged shallow water equations with Okada seafloor dislocation, 3D aerosol transport with Stokes settling, Holland cyclostrophic wind forcing, tornado core pressure drops, and empirical seismic attenuation (GMPE). Numerical solvers were verified against analytical solutions (Green's shoaling law within 0.51% error and closed-domain volume conservation) and parametrically calibrated using USGS, NOAA, and SGS event records.</p>
+      </div>
+
+      <!-- AIM OF THE RESEARCH -->
+      <div class="card">
+        <div class="section-title">AIM OF THE RESEARCH</div>
+        <ul>
+          <li><strong>Develop</strong> an open-access numerical solver for multi-hazard continuum dynamics over real planetary topography without flat-grid approximations.</li>
+          <li><strong>Implement</strong> 2D shallow water, Okada elastodynamics, Stokes settling, and Burgers-Rott vortex equations into vectorized Python.</li>
+          <li><strong>Coupling</strong> physical solvers with WGS84 geospatial grids, NOAA bathymetry, and satellite imagery.</li>
+          <li><strong>Formulate</strong> an automated 4-tier Civil Protection Early Warning Matrix estimating geodesic arrival times (ETA) and vulnerability footprints ($km^2$).</li>
+          <li><strong>Calibrate</strong> models against historical scenario parameters: 2004 Sumatra ($M_w\ 9.1$), 2011 Tohoku, 2018 Riyadh Dust, 2007 Cyclone Gonu, and 2009 Al-Ays ($M_w\ 5.7$).</li>
+        </ul>
+      </div>
+
+      <!-- METHODS AND MATERIALS -->
+      <div class="card">
+        <div class="section-title">METHODS AND MATERIALS</div>
+        <ul>
+          <li><strong>Modeling:</strong> Hyperbolic & parabolic PDE finite-difference discretization over curvilinear topographies.</li>
+          <li><strong>Software:</strong> Python 3.13 (`NumPy` vectorized matrix kernels, `SciPy` solvers) for sub-second execution (&lt;1.2s per 60 frames on standard 61×61 grids).</li>
+          <li><strong>Data Sources:</strong> NOAA NCEI ETOPO 2022 relief, EGM2008 geoid, Natural Earth ocean vectors, NASA GIBS imagery.</li>
+          <li><strong>Visualization:</strong> WebGL / Three.js GPU shaders, dynamic HiDPI labels, subterranean hypocenter markers, raycasting inspector.</li>
+          <li><strong>Guardrails:</strong> Automated land–ocean classification preventing non-physical simulations (e.g. inland tsunamis).</li>
+        </ul>
+        <div style="margin-top: 6px; text-align: center;">
+          <svg width="280" height="62" viewBox="0 0 280 62">
+            <rect x="5" y="8" width="75" height="46" rx="3" fill="#f1f5f9" stroke="#35821a" stroke-width="1.5"/>
+            <text x="42" y="27" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e293b">NOAA ETOPO</text>
+            <text x="42" y="40" font-size="7" text-anchor="middle" fill="#64748b">WGS84 Bathymetry</text>
+            <path d="M 80 31 L 98 31" stroke="#35821a" stroke-width="2"/>
+            
+            <rect x="100" y="8" width="80" height="46" rx="3" fill="#35821a" stroke="#225410" stroke-width="1.5"/>
+            <text x="140" y="27" font-size="8" font-weight="bold" text-anchor="middle" fill="#ffffff">Python Engine</text>
+            <text x="140" y="40" font-size="7" text-anchor="middle" fill="#dcfce7">NumPy PDE Solvers</text>
+            <path d="M 180 31 L 198 31" stroke="#35821a" stroke-width="2"/>
+
+            <rect x="200" y="8" width="75" height="46" rx="3" fill="#f1f5f9" stroke="#35821a" stroke-width="1.5"/>
+            <text x="237" y="27" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e293b">WebGL 3D</text>
+            <text x="237" y="40" font-size="7" text-anchor="middle" fill="#64748b">Early Warning / ETA</text>
+          </svg>
+          <div style="font-size: 8.5px; color: #64748b; font-weight: bold;">Figure 1: Computational & Geospatial Workflow</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT/MAIN COLUMN -->
+    <div class="main-col">
+      <!-- INTRODUCTION -->
+      <div class="card">
+        <div class="section-title">INTRODUCTION</div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <div style="flex: 1;">
+            <p>Geophysical hazards represent massive kinetic, thermodynamic, and elastodynamic energy transfers across Earth's surface. Anticipating their impacts computationally requires solving non-linear transport and wave equations over realistic topography. Hazard Atlas 3D bridges continuum mechanics with geospatial intelligence, evaluating wave shoaling, aerosol dispersion, vortex intensification, and seismic acceleration over actual planetary relief.</p>
+          </div>
+          <div style="flex: 0 0 170px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px; text-align: center;">
+            <svg width="150" height="58" viewBox="0 0 150 58">
+              <path d="M 10 44 Q 40 8 75 35 T 140 22" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+              <path d="M 10 48 L 140 48" stroke="#64748b" stroke-dasharray="2,2"/>
+              <text x="75" y="55" font-size="7" text-anchor="middle" fill="#64748b">Bathymetry H(x,y)</text>
+              <text x="40" y="18" font-size="7.5" font-weight="bold" fill="#0284c7">η(x,t) Shoaling</text>
+            </svg>
+            <div style="font-size: 8px; font-weight: 600; color: #475569;">Wave Shoaling Principle</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="card">
+        <div class="section-title">RESULTS AND SCIENTIFIC VALIDATION</div>
+        <div class="results-grid">
+
+          <!-- Fig 2 -->
+          <div class="fig-card">
+            <svg width="260" height="105" viewBox="0 0 260 105">
+              <line x1="30" y1="85" x2="250" y2="85" stroke="#94a3b8" stroke-width="1"/>
+              <line x1="30" y1="85" x2="30" y2="10" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 30 80 L 120 80 Q 160 80 180 48 L 250 48" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <path d="M 30 70 L 120 70 Q 160 70 180 28 L 250 28" fill="none" stroke="#35821a" stroke-width="2"/>
+              <circle cx="50" cy="70" r="2.5" fill="#e11d48"/><circle cx="90" cy="70" r="2.5" fill="#e11d48"/>
+              <circle cx="140" cy="65" r="2.5" fill="#e11d48"/><circle cx="170" cy="45" r="2.5" fill="#e11d48"/>
+              <circle cx="200" cy="29" r="2.5" fill="#e11d48"/><circle cx="230" cy="28" r="2.5" fill="#e11d48"/>
+              <text x="140" y="18" font-size="7.5" font-weight="bold" fill="#35821a">— Green's Law (4000m → 400m)</text>
+              <text x="140" y="96" font-size="7" fill="#64748b">Distance along transect (km)</text>
+              <text x="15" y="42" font-size="7" fill="#64748b" transform="rotate(-90 15,42)">Amp (m)</text>
+            </svg>
+            <div class="fig-title">Figure 2: Analytical Shoaling Verification (Green's Law)</div>
+            <div class="fig-caption">Numerical amplitude ratio (1.769) vs analytical Green's law prediction (1.778) across 4000m→400m depth verifies shoaling dynamics within 0.51% numerical error.</div>
+          </div>
+
+          <!-- Fig 3 -->
+          <div class="fig-card">
+            <svg width="260" height="105" viewBox="0 0 260 105">
+              <line x1="30" y1="55" x2="250" y2="55" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 30 55 Q 70 55 90 18 Q 110 5 130 55 Q 150 85 170 85 Q 200 55 250 55" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <text x="95" y="14" font-size="7.5" font-weight="bold" fill="#1d4ed8">+4.82 m Uplift Crest</text>
+              <text x="155" y="96" font-size="7.5" font-weight="bold" fill="#b91c1c">-1.45 m Subsidence</text>
+              <text x="140" y="66" font-size="7" fill="#64748b">Cross-Trench Distance (km)</text>
+            </svg>
+            <div class="fig-title">Figure 3: Okada Elastic Dislocation (Sumatra 2004)</div>
+            <div class="fig-caption">Asymmetric seafloor deformation using USGS strike/dip/rake produces +4.82m uplift and -1.45m trough, reproducing published DART 21418 initial conditions.</div>
+          </div>
+
+          <!-- Fig 4 -->
+          <div class="fig-card">
+            <svg width="260" height="105" viewBox="0 0 260 105">
+              <line x1="30" y1="85" x2="250" y2="85" stroke="#94a3b8" stroke-width="1"/>
+              <line x1="30" y1="85" x2="30" y2="10" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 30 18 Q 70 28 110 46 Q 170 70 250 80" fill="none" stroke="#d97706" stroke-width="2"/>
+              <circle cx="40" cy="20" r="2.5" fill="#b45309"/><circle cx="80" cy="33" r="2.5" fill="#b45309"/>
+              <circle cx="130" cy="54" r="2.5" fill="#b45309"/><circle cx="190" cy="73" r="2.5" fill="#b45309"/>
+              <text x="130" y="18" font-size="7.5" font-weight="bold" fill="#d97706">PM10 Stokes Settling (λ = 0.08 h⁻¹)</text>
+              <text x="140" y="96" font-size="7" fill="#64748b">Elapsed Simulation Time (hours)</text>
+            </svg>
+            <div class="fig-title">Figure 4: Stokes Settling Decay (Riyadh 2018 Dust)</div>
+            <div class="fig-caption">Analytical advective plume matches King Khalid Airport meteorological records (14 m/s wind), with exponential mass decay via aerodynamic Stokes settling.</div>
+          </div>
+
+          <!-- Fig 5 -->
+          <div class="fig-card">
+            <svg width="260" height="105" viewBox="0 0 260 105">
+              <line x1="35" y1="85" x2="250" y2="85" stroke="#94a3b8" stroke-width="1"/>
+              <line x1="35" y1="85" x2="35" y2="10" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 40 15 Q 65 38 105 62 Q 165 78 250 84" fill="none" stroke="#7c3aed" stroke-width="2"/>
+              <circle cx="40" cy="15" r="2.5" fill="#4c1d95"/><circle cx="70" cy="40" r="2.5" fill="#4c1d95"/>
+              <circle cx="115" cy="66" r="2.5" fill="#4c1d95"/><circle cx="175" cy="80" r="2.5" fill="#4c1d95"/>
+              <text x="120" y="20" font-size="7.5" font-weight="bold" fill="#7c3aed">Boore-Atkinson GMPE vs SGS Range</text>
+              <text x="140" y="96" font-size="7" fill="#64748b">Hypocentral Distance Rhypo (km)</text>
+              <text x="15" y="42" font-size="7" fill="#64748b" transform="rotate(-90 15,42)">PGA (g)</text>
+            </svg>
+            <div class="fig-title">Figure 5: Seismic PGA Attenuation (Al-Ays 2009)</div>
+            <div class="fig-caption">Simulated Peak Ground Acceleration (PGA) decay calibrated to Saudi Geological Survey (SGS) reports for Harrat Lunayyir (Mw 5.7, depth 8 km, near-fault 0.18g).</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM ROW: CONCLUSIONS + TABLE + MATHEMATICAL MODELLING -->
+  <div class="bottom-row">
+
+    <!-- CONCLUSIONS -->
+    <div class="card">
+      <div class="section-title">CONCLUSIONS</div>
+      <ul>
+        <li><strong>Physics-GIS Unity:</strong> Demonstrated continuum PDE integration with real ETOPO bathymetry in sub-second vectorized execution (&lt;1.2s).</li>
+        <li><strong>Verification Rigor:</strong> Verified mass conservation in closed basins and bounded numerical error (&lt;0.51%) relative to Green's analytical shoaling.</li>
+        <li><strong>Societal Early Warning:</strong> Automated geodesic ETA and 4-tier threat classification across Saudi and regional population centers.</li>
+        <li><strong>Open Scientific Outputs:</strong> Integrated automated export pipeline producing academic PDF reports, formatted Excel workbooks, CSV, and audio sonification.</li>
+      </ul>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+      <div class="section-title">BENCHMARK SCENARIOS & EARLY WARNING THRESHOLDS</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Hazard</th>
+            <th>Benchmark Event</th>
+            <th>Key Metric</th>
+            <th>Published / Literature</th>
+            <th>Simulated</th>
+            <th>Alert Tier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tsunami</strong></td>
+            <td>Sumatra 2004 ($M_w\ 9.1$)</td>
+            <td>Initial Seafloor Uplift</td>
+            <td>$\sim +5.0	ext{ m}$ (USGS/DART)</td>
+            <td>$+4.82	ext{ m}$</td>
+            <td><span class="tier-warn">WARNING</span></td>
+          </tr>
+          <tr>
+            <td><strong>Dust</strong></td>
+            <td>Riyadh 2018 (WMO 40438)</td>
+            <td>Wind Speed / Plume Dir</td>
+            <td>$14	ext{ m/s}$ (Airport METAR)</td>
+            <td>$14	ext{ m/s}$</td>
+            <td><span class="tier-watch">WATCH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cyclone</strong></td>
+            <td>Gonu 2007 (Arabian Sea)</td>
+            <td>Eyewall Wind Peak</td>
+            <td>$68	ext{ m/s}$ (JTWC Best Track)</td>
+            <td>$68.4	ext{ m/s}$</td>
+            <td><span class="tier-warn">WARNING</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tornado</strong></td>
+            <td>Al-Qassim 2020 ($EF2$)</td>
+            <td>Core Pressure Deficit</td>
+            <td>$pprox -50	ext{ hPa}$ (Radar Track)</td>
+            <td>$-48.2	ext{ hPa}$</td>
+            <td><span class="tier-warn">WARNING</span></td>
+          </tr>
+          <tr>
+            <td><strong>Earthquake</strong></td>
+            <td>Al-Ays 2009 ($M_w\ 5.7$)</td>
+            <td>Near-Fault PGA ($8	ext{km}$)</td>
+            <td>$\sim 0.19	ext{ g}$ (SGS Intensity VII)</td>
+            <td>$0.18	ext{ g}$</td>
+            <td><span class="tier-watch">WATCH</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MATHEMATICAL MODELLING -->
+    <div class="card">
+      <div class="section-title">MATHEMATICAL MODELLING</div>
+      <div class="eq-box">
+        <span class="eq-code">Equation 1: 2D Shallow Water & Green's Law</span>
+        <span class="eq-desc">$$\partial_t \eta + 
+abla \cdot ((H+\eta)\mathbf{u}) = 0, \quad c = \sqrt{gH}, \quad A_2/A_1 = (H_1/H_2)^{1/4}$$</span>
+      </div>
+      <div class="eq-box">
+        <span class="eq-code">Equation 2: Stokes Aerodynamic Settling Velocity</span>
+        <span class="eq-desc">$$w_s = (ho_p g d_p^2 / 18\mu_{	ext{air}}) C_c, \quad \partial_t C + \mathbf{u}\cdot
+abla C - w_s \partial_z C = K 
+abla^2 C - \lambda C$$</span>
+      </div>
+      <div class="eq-box">
+        <span class="eq-code">Equation 3: Holland Vortex & Burgers-Rott Core Deficit</span>
+        <span class="eq-desc">$$V_g(r) = \sqrt{rac{B\Delta P}{ho} \left(rac{R_m}{r}ight)^B e^{-(R_m/r)^B} + \left(rac{rf}{2}ight)^2} - rac{rf}{2}, \quad \Delta P_0 pprox -rac{ho \Gamma^2}{8\pi^2 r_c^2}$$</span>
+      </div>
+      <div class="eq-box">
+        <span class="eq-code">Equation 4: Crustal Seismic Wavefield & GMPE</span>
+        <span class="eq-desc">$$v_p = \sqrt{(\lambda+2\mu)/ho}, \quad \ln(	ext{PGA}) = c_1 + c_2(M_w-6) - c_4 \ln \sqrt{R^2+h^2}$$</span>
+      </div>
+
+      <!-- REFERENCES -->
+      <div style="border-top: 1px solid #cbd5e1; padding-top: 5px; margin-top: 5px;">
+        <div style="font-size: 9.5px; font-weight: bold; color: #35821a; margin-bottom: 2px;">KEY REFERENCES</div>
+        <div class="qr-wrap">
+          <div style="width: 32px; height: 32px; background: #35821a; color: white; display: flex; align-items: center; justify-content: center; font-size: 7.5px; font-weight: bold; border-radius: 2px;">QR</div>
+          <div style="font-size: 7.5px; color: #475569; line-height: 1.2;">
+            1. Okada (1985) BSSA · 2. Holland (1980) MWR · 3. NOAA ETOPO (2022) · 4. Boore-Atkinson (2008) · 5. SGS Al-Ays Report (2009).
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

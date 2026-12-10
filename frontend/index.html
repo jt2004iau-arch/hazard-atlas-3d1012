@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en-US">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#091118" name="theme-color"/><title>Hazard Atlas — 3D Simulation Lab</title>
+<link href="/assets/icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/style.css?v=1.6.8" rel="stylesheet"/>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Hazard Atlas home" class="brand" href="/"><img alt="" src="/assets/icon.svg"/><span>HAZARD<span class="brand-light">ATLAS</span><small data-i18n="brand_sub">أنظمة الأرض · مختبر المحاكاة العلمية</small><small class="developer-credit" data-i18n="developer_credit">تم تطويره من قبل: جود العسيري ورزان باسودان</small></span></a>
+<div class="top-center"><span class="status-dot"></span> <span title="Interface revision">v1.6.8</span> <span data-i18n="local_workspace">مساحة العمل المحلية</span> <span class="divider">/</span> <span data-i18n="status_ready" id="run-state">جاهز للمحاكاة</span></div>
+<div class="header-actions">
+<div class="lang-selector">
+<select aria-label="Select language" id="lang-select">
+<option value="ar">العربية</option>
+<option selected="" value="en">English</option>
+<option value="zh">简体中文</option>
+<option value="ja">日本語</option>
+</select>
+</div>
+<button class="header-special-btn weather-glow" data-i18n-title="ui_attr_44" id="weather-radar-btn" title="رادار التوقعات الجوية الحية والإنذار المبكر"><span data-i18n="weather_radar_btn">📡 رادار الطقس الحي والإنذار</span></button>
+<button class="header-special-btn benchmark-glow" data-i18n-title="ui_attr_45" id="benchmarks-library-btn" title="مكتبة الأحداث المرجعية التاريخية الموثقة"><span data-i18n="benchmarks_lib_btn">📚 مكتبة الأحداث الواقعية</span></button>
+<button class="plain" id="science-btn"><span data-i18n="model_notes_btn">الملاحظات العلمية ↗</span></button>
+<button class="outline" disabled="" id="export-btn"><span data-i18n="export_btn">↓ تصدير المحاكاة والبيانات</span></button>
+</div>
+</header>
+<main class="workspace">
+<aside class="sidebar">
+<div class="eyebrow" data-i18n="section_experiment">01 / التجربة العلمية</div>
+<h1 data-i18n="main_title">محاكاة قوى الطبيعة الفيزيائية</h1>
+<p class="intro" data-i18n="main_intro">خمس كوارث طبيعية. محركات فيزيائية مستقلة. كوكب واحد.</p>
+<div aria-label="Hazard selection" class="hazards" role="tablist">
+<button aria-selected="true" class="hazard active" data-hazard="tsunami" role="tab">
+<span class="hazard-icon">≋</span>
+<span class="hazard-text">
+<span class="hazard-title" data-i18n="hazard_tsunami_title">تسونامي</span>
+<small data-i18n="hazard_tsunami_desc">انتشار أمواج المحيط الضحلة</small>
+</span>
+<span class="arrow">↗</span>
+</button>
+<button aria-selected="false" class="hazard" data-hazard="dust" role="tab">
+<span class="hazard-icon">⠿</span>
+<span class="hazard-text">
+<span class="hazard-title" data-i18n="hazard_dust_title">عاصفة رملية</span>
+<small data-i18n="hazard_dust_desc">انتقال الغبار وترسيب ستوكس</small>
+</span>
+<span class="arrow">↗</span>
+</button>
+<button aria-selected="false" class="hazard" data-hazard="cyclone" role="tab">
+<span class="hazard-icon">◉</span>
+<span class="hazard-text">
+<span class="hazard-title" data-i18n="hazard_cyclone_title">إعصار مداري</span>
+<small data-i18n="hazard_cyclone_desc">دوامة هولاند والمد العاصفي</small>
+</span>
+<span class="arrow">↗</span>
+</button>
+<button aria-selected="false" class="hazard" data-hazard="tornado" role="tab">
+<span class="hazard-icon">🌪️</span>
+<span class="hazard-text">
+<span class="hazard-title" data-i18n="hazard_tornado_title">إعصار قمعي (تورنيدو)</span>
+<small data-i18n="hazard_tornado_desc">دوامة ضغط ومسار دمار EF</small>
+</span>
+<span class="arrow">↗</span>
+</button>
+<button aria-selected="false" class="hazard" data-hazard="earthquake" role="tab">
+<span class="hazard-icon">⚡</span>
+<span class="hazard-text">
+<span class="hazard-title" data-i18n="hazard_earthquake_title">زلزال بري (يابسة)</span>
+<small data-i18n="hazard_earthquake_desc">انتشار موجي سيزمي وتسارع PGA</small>
+</span>
+<span class="arrow">↗</span>
+</button>
+</div>
+<div class="section-label"><span data-i18n="scenario_settings">إعدادات السيناريو</span> <button data-i18n="reset_btn" id="reset-btn" title="Restore default parameters">إعادة ضبط</button></div>
+<label class="select-label" data-i18n="historical_benchmark" for="benchmark-event">أحداث تاريخية مرجعية (USGS / NOAA / NCM / SGS)</label>
+<select id="benchmark-event">
+<option data-i18n="benchmark_custom" value="">استكشاف حر وتخصيص المتغيرات</option>
+<option data-i18n="benchmark_sumatra" value="sumatra_2004">تسونامي سومطرة 2004 (Mw 9.1 · USGS)</option>
+<option data-i18n="benchmark_tohoku" value="tohoku_2011">تسونامي توهوكو 2011 (Mw 9.0 · DART 21418)</option>
+<option data-i18n="benchmark_riyadh" value="riyadh_dust_2018">عاصفة الرياض الترابية 2018 (WMO 40438 / OERK)</option>
+<option data-i18n="benchmark_gonu" value="cyclone_gonu_2007">إعصار جونو 2007 (بحر العرب · Cat 5)</option>
+<option data-i18n="benchmark_qassim" value="al_qassim_tornado_2020">إعصار القصيم القمعي 2020 (EF2 · NCM Radar)</option>
+<option data-i18n="benchmark_alays" value="al_ays_earthquake_2009">زلزال العيص 2009 (Mw 5.7 · هيئة المساحة SGS)</option>
+</select>
+<label class="select-label" data-i18n="geo_location" for="region">الموقع الجغرافي والإحداثيات</label>
+<select id="region"></select><p class="micro" data-i18n="ui_extra_0" id="region-note">تضاريس حقيقية وقناع بحري لهذا الموقع.</p>
+<div aria-label="Coordinate input mode" class="coord-mode-bar" role="group">
+<button class="coord-mode-btn" data-i18n="pick_on_map" data-i18n-title="ui_attr_46" id="pick-on-map-btn" title="انقر في أي مكان على الكرة الأرضية لتحديد الإحداثيات" type="button">🗺️ حدد على الخريطة</button>
+<button class="coord-mode-btn active" data-i18n="manual_coord" data-i18n-title="ui_attr_47" id="manual-input-btn" title="إدخال يدوي بالأرقام" type="button">⌨️ إدخال يدوي</button>
+<button class="coord-mode-btn" data-i18n="my_location" data-i18n-title="ui_attr_48" id="my-location-btn" title="تحديد موقعي الجغرافي الحالي عبر GPS" type="button">🎯 موقعي الحالي</button>
+</div>
+<div class="coordinate-inputs">
+<label><span data-i18n="lat_label">خط العرض (°شمال/جنوب)</span><input id="latitude" max="65" min="-65" required="" step="any" type="text" inputmode="decimal" data-numeric="true" lang="en-US" dir="ltr" value="4"/></label>
+<label><span data-i18n="lon_label">خط الطول (°شرق/غرب)</span><input id="longitude" max="180" min="-180" required="" step="any" type="text" inputmode="decimal" data-numeric="true" lang="en-US" dir="ltr" value="94"/></label>
+</div>
+<form id="parameters"></form>
+<label class="select-label" data-i18n="spatial_res" for="resolution">دقة الشبكة المكانية</label>
+<select id="resolution">
+<option data-i18n="res_fast" value="61">سريع · 61 × 61</option>
+<option data-i18n="res_balanced" selected="" value="81">متوازن · 81 × 81</option>
+<option data-i18n="res_fine" value="121">دقيق · 121 × 121</option>
+</select>
+<button class="primary" id="run-btn"><span data-i18n="run_btn" id="run-btn-text">تشغيل المحاكاة العلمية ↗</span></button>
+<div class="scenario-label"><span class="small-dot"></span> <span data-i18n="scenario_real_flag">تضاريس حقيقية WGS84 · فيزياء معتمدة</span></div>
+</aside>
+<section aria-label="3D simulation viewer" class="lab">
+<div class="lab-top">
+<div><span class="eyebrow" data-i18n="section_scene">02 / المشهد ثلاثي الأبعاد</span><h2 data-i18n="ui_extra_1" id="scene-title">انتشار أمواج المحيط الضحلة</h2></div>
+<div class="header-view-controls">
+<div aria-label="Basemap layer selection" class="basemap-switch" role="group">
+<button class="selected" data-i18n="basemap_sat" data-i18n-title="ui_attr_49" id="basemap-sat-btn" title="صور أقمار صناعية واقعية">🛰️ قمر صناعي</button>
+<button data-i18n="basemap_relief" data-i18n-title="ui_attr_50" id="basemap-relief-btn" title="تضاريس وأعماق طبوغرافية">🗺️ تضاريس وأعماق</button>
+</div>
+<div class="view-switch">
+<button class="selected" data-i18n="view_regional" id="local-btn">مجسم ثلاثي الأبعاد</button>
+<button data-i18n="view_globe" id="globe-btn">الكرة الأرضية</button>
+</div>
+</div>
+</div>
+<div class="metrics">
+<div><small data-i18n="metric_peak" id="metric-label-1">ذروة القيمة الفيزيائية</small><strong id="metric-1">—</strong></div>
+<div><small data-i18n="metric_speed_depth" id="metric-label-2">السرعة / العمق الحرج</small><strong id="metric-2">—</strong></div>
+<div><small data-i18n="metric_time">زمن المحاكاة</small><strong id="metric-time">00:00</strong></div>
+<div><small data-i18n="metric_grid">تباعد الشبكة المكانية</small><strong id="metric-grid">—</strong></div>
+<div><small data-i18n="alert_badge_title">مستوى الإنذار المبكر</small><div class="alert-badge normal" id="alert-badge" style="margin-top:6px"><span class="alert-dot"></span><span data-i18n="ui_extra_2" id="alert-status-text">عادي / مستقر</span></div></div>
+</div>
+<div class="geography-info" id="geography-info"></div>
+<div class="geography-warning" hidden="" id="geography-warning" role="status"></div>
+<div id="viewport">
+<div class="canvas-top"><span id="location-label">SUMATRA · INDIAN OCEAN</span><span class="scene-tag" id="scene-tag">CALCULATED SURFACE</span></div>
+<div class="loading" id="loading"><span class="loader"></span><b data-i18n="loading_text">جاري استدعاء التضاريس والحل العددي للمصفوفات</b><span data-i18n="loading_sub">يتم استرجاع مصفوفات ETOPO والأقمار الصناعية بنظام WGS84.</span></div>
+<div class="error" hidden="" id="error"><span id="error-message"></span><button aria-label="Close error" class="close-error-btn" id="close-error">✕</button></div>
+<div class="axis-info"><b>N</b><span>↑</span><small>LOCAL EAST–NORTH GRID</small></div>
+<div class="viewer-tools">
+<button aria-label="Reset camera" data-i18n-title="ui_attr_51" id="home-btn" title="إعادة ضبط زاوية الكاميرا">⌂</button>
+<button aria-label="Rotate scene" data-i18n-title="ui_attr_52" id="rotate-btn" title="تدوير تلقائي للمشهد">⟳</button>
+<button aria-label="Save scene image" data-i18n-title="ui_attr_53" id="capture-btn" title="التقاط صورة بدقة عالية">▣</button>
+</div>
+<div class="legend">
+<div><span data-i18n="ui_extra_3" id="legend-title">إزاحة سطح البحر · م</span><strong id="legend-scale">−2.5 → +2.5</strong></div>
+<div class="gradient" id="legend-gradient"></div>
+<div class="legend-ticks" id="legend-ticks"><span data-i18n="ui_extra_4">−الذروة</span><span data-i18n="ui_extra_5">0 (سطح البحر)</span><span data-i18n="ui_extra_6">+الذروة</span></div>
+</div>
+<div class="scene-caption" data-i18n="scene_caption" id="scene-caption">اسحب للتدوير · حرك العجلة للتقريب · انقر لفحص أي نقطة</div>
+<div class="exaggeration"><label data-i18n="ui_extra_7" for="gain" id="gain-label">مضاعفة ارتفاع الموجة × 10,000</label><input id="gain" max="25000" min="100" step="100" type="range" value="10000"/></div>
+</div>
+<div class="timeline">
+<button aria-label="Play simulation" class="play" id="play-btn">▶</button>
+<button aria-label="Restart" class="restart" id="restart-btn" title="Restart">↶</button>
+<div class="scrubber">
+<div class="time-labels"><span data-i18n="time_evolution">التطور الزمني للظاهرة</span><span id="time-label">00:00 / 30:00</span></div>
+<input aria-label="Simulation time" id="timeline" max="60" min="0" step="0.02" type="range" value="0"/>
+<div class="time-ticks"><span data-i18n="ui_extra_8">البداية</span><span data-i18n="ui_extra_9" id="half-time">15 دقيقة</span><span data-i18n="ui_extra_10" id="end-time">30 دقيقة</span></div>
+</div>
+<select aria-label="Playback duration" id="speed">
+<option value="1">1×</option>
+<option value="2">2×</option>
+<option value="4">4×</option>
+<option value="0.5">0.5×</option>
+</select>
+</div>
+<div class="lab-footer"><span><span class="status-dot"></span> <span title="Interface revision">v1.6.8</span> <span data-i18n="ui_extra_11" id="model-label">المحرك الفيزيائي المستقل</span></span><span data-i18n="ui_extra_12" id="compute-label">61 إطاراً · حوسبة عددية</span></div>
+</section>
+<aside class="inspector">
+<div class="eyebrow" data-i18n="section_obs">03 / محطات الرصد والقياس</div>
+<h3 data-i18n="obs_title">قراءات الحقل الفيزيائي</h3>
+<p class="micro" data-i18n="obs_intro">اختر أو انقر أي نقطة في المشهد لمتابعة تغيرها عبر الزمن.</p>
+<div class="probe-heading"><span id="probe-name">Station B</span><span class="live-tag">PROBE</span></div>
+<div class="probe-reading"><strong id="probe-value">—</strong><span id="probe-units">m</span></div>
+<div class="probe-coords" id="probe-coords">E 45.0 km · N 0.0 km</div>
+<canvas aria-label="Probe history chart" id="chart"></canvas>
+<div class="chart-legend"><span>● <span data-i18n="ui_extra_13" id="chart-label">ارتفاع سطح البحر</span></span><span data-i18n="chart_time_axis">الزمن المنقضي →</span></div>
+<div class="section-label" data-i18n="obs_points_label">نقاط المراقبة والتحقق</div>
+<div id="stations"></div>
+<div class="model-card" id="impact-card">
+<div class="impact-header-row">
+<span class="eyebrow" data-i18n="impact_forecast_title">نطاق التأثير الجغرافي والإنذار المبكر</span>
+<div class="impact-header-tools">
+<button aria-label="تنزيل الجدول" class="impact-tool-btn" data-i18n-aria-label="ui_attr_55" data-i18n-title="ui_attr_54" id="download-impact-direct-btn" title="تنزيل جدول التأثير كـ CSV">
+<span class="btn-icon">📥</span> <span data-i18n="download_table_short">تنزيل</span>
+</button>
+<button aria-label="تكبير الجدول" class="impact-tool-btn btn-highlight" data-i18n-aria-label="ui_attr_57" data-i18n-title="ui_attr_56" id="expand-impact-btn" title="تكبير وعرض كامل الجدول">
+<span class="btn-icon">⛶</span> <span data-i18n="expand_table_short">تكبير</span>
+</button>
+</div>
+</div>
+<div class="impact-tabs-row" role="tablist">
+<button class="impact-tab-pill active" data-i18n="impact_tab_local" id="tab-impact-local" type="button">المواقع المحلية المباشرة</button>
+<button class="impact-tab-pill" data-i18n="impact_tab_transboundary" id="tab-impact-transboundary" type="button">🇸🇦 التأثير الإقليمي العابر للحدود</button>
+</div>
+<div id="impact-warning-action" style="margin-top:7px;font-size:11px;font-weight:500;line-height:1.5;color:#e2cfaa;"></div>
+<div class="impact-table-wrap">
+<table class="impact-table">
+<thead>
+<tr>
+<th data-i18n="impact_col_name">المدينة / المنطقة</th>
+<th data-i18n="impact_col_coords">الإحداثيات WGS84</th>
+<th data-i18n="impact_col_dist">المسافة</th>
+<th data-i18n="impact_col_eta">الوصول (ETA)</th>
+<th data-i18n="impact_col_threat">التهديد المتوقع</th>
+</tr>
+</thead>
+<tbody id="impact-tbody"></tbody>
+</table>
+</div>
+</div>
+<div class="model-card" hidden="" id="ground-truth-card">
+<span class="eyebrow" data-i18n="ground_truth_heading">OBSERVATIONAL GROUND TRUTH</span>
+<h4 id="ground-truth-title">—</h4>
+<p id="ground-truth-text">—</p>
+<div class="micro" id="ground-truth-stations"></div>
+</div>
+<div class="model-card">
+<span class="eyebrow" data-i18n="model_context_title">السياق الفيزيائي والنموذج</span>
+<h4 data-i18n="ui_extra_14" id="context-title">معادلات المياه الضحلة الخطية</h4>
+<p data-i18n="ui_extra_15" id="context-text">انتشار محسوب للأمواج عبر جرف قاري وتضاريس بحرية حقيقية.</p>
+<button data-i18n="equations_btn" id="details-btn">المعادلات والافتراضات ↗</button>
+</div>
+</aside>
+</main>
+<dialog id="science-modal"><div class="modal-head"><span class="eyebrow">METHODS / PROVENANCE</span><button aria-label="Close model notes" id="close-modal">×</button></div><h2>Inside the simulation.</h2><div id="science-content"></div></dialog>
+<dialog class="modal-dialog" id="export-modal">
+<div class="modal-head">
+<div class="modal-title-wrap">
+<span class="eyebrow" data-i18n="export_modal_title">تصدير نتائج المحاكاة العلمية والوسائط</span>
+<h2 data-i18n="export_modal_subtitle">اختر الصيغة المناسبة لتوثيق نتائج المحاكاة وحفظ البيانات والوسائط العلمية:</h2>
+</div>
+<button aria-label="Close export modal" class="modal-close-btn" id="close-export-modal">×</button>
+</div>
+<div class="export-cards-grid">
+<!-- 1. PDF Report Card -->
+<div class="export-card card-pdf">
+<div class="card-top">
+<span class="format-badge badge-pdf">PDF</span>
+<span class="card-icon">📄</span>
+</div>
+<h3 data-i18n="export_card_pdf_title">تقرير المحاكاة الأكاديمي الشامل (PDF)</h3>
+<p data-i18n="export_card_pdf_desc">وثيقة بحثية رسمية موثقة تتضمن إعدادات السيناريو، مصفوفات التحقق الفيزيائي، وسجلات الإنذار المبكر والمدن المتأثرة.</p>
+<button class="export-act-btn btn-pdf" id="export-pdf-btn">
+<span class="btn-icon">↓</span> <span data-i18n="export_card_pdf_btn">تحميل تقرير PDF ↓</span>
+</button>
+</div>
+<!-- 2. Simulation Video Clip Card -->
+<div class="export-card card-video">
+<div class="card-top">
+<span class="format-badge badge-video">VIDEO</span>
+<span class="card-icon">🎬</span>
+</div>
+<h3 data-i18n="export_card_video_title">مقطع فيديو المحاكاة ثلاثية الأبعاد (Simulation Video Clip)</h3>
+<p data-i18n="export_card_video_desc">تسجيل متحرك مباشر لكافة أطوار المحاكاة (60 إطاراً) بدقة عالية من المشهد ثلاثي الأبعاد مباشرة.</p>
+<button class="export-act-btn btn-video" id="export-video-btn">
+<span class="btn-icon">⏺</span> <span data-i18n="export_card_video_btn">تسجيل وتحميل مقطع الفيديو ↓</span>
+</button>
+</div>
+<!-- 3. Formatted Excel (EXL) Card -->
+<div class="export-card card-excel">
+<div class="card-top">
+<span class="format-badge badge-excel">EXL / XLSX</span>
+<span class="card-icon">📊</span>
+</div>
+<h3 data-i18n="export_card_exl_title">مصنف إكسل المنسق المتقدم (EXL / Excel)</h3>
+<p data-i18n="export_card_exl_desc">جداول بيانات Microsoft Excel منسقة باحترافية وملونة تضم ملخص السيناريو، سلاسل المحطات، وجدول المدن المتأثرة.</p>
+<button class="export-act-btn btn-excel" id="export-excel-btn">
+<span class="btn-icon">↓</span> <span data-i18n="export_card_exl_btn">تحميل مصنف إكسل (EXL) ↓</span>
+</button>
+</div>
+<!-- 4. CSV Tabular Data Card -->
+<div class="export-card card-csv">
+<div class="card-top">
+<span class="format-badge badge-csv">CSV</span>
+<span class="card-icon">📑</span>
+</div>
+<h3 data-i18n="export_card_csv_title">جدول البيانات النصي القياسي (CSV Data)</h3>
+<p data-i18n="export_card_csv_desc">بيانات جدولية قياسية بترميز UTF-8 مع BOM لضمان قراءة اللغة العربية وتوافق كامل مع برامج التحليل وإكسل.</p>
+<button class="export-act-btn btn-csv" id="export-csv-btn">
+<span class="btn-icon">↓</span> <span data-i18n="export_card_csv_btn">تحميل ملف CSV ↓</span>
+</button>
+</div>
+</div>
+<!-- Progress Bar container -->
+<div class="export-progress-wrap" hidden="" id="export-progress-wrap">
+<div class="progress-bar-inner">
+<div class="progress-fill" id="export-progress-fill" style="width: 0%;"></div>
+</div>
+<div class="progress-label" data-i18n="ui_extra_16" id="export-progress-label">جاري تحضير الملف...</div>
+</div>
+<div class="modal-footer">
+<p class="modal-note" data-i18n="export_modal_note">ملاحظة: تم إلغاء تصدير ملفات الأكواد الخام واستبدالها بمخرجات وسائط وبيانات منسقة جاهزة للمناقشة الأكاديمية والعرض المباشر.</p>
+<button class="outline" data-i18n="export_modal_close" id="export-modal-close-btn">إغلاق</button>
+</div>
+</dialog>
+<dialog class="impact-modal-dialog" id="impact-modal">
+<div class="modal-head">
+<div class="modal-title-wrap">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+<span class="eyebrow" data-i18n="impact_modal_eyebrow">GEOGRAPHIC IMPACT &amp; EARLY WARNING MATRIX</span>
+<span class="alert-badge advisory" id="modal-alert-badge">
+<span class="pulse-dot"></span>
+<strong id="modal-alert-status-text">ADVISORY</strong>
+</span>
+<span class="modal-hazard-pill" id="modal-hazard-badge">HAZARD SIMULATION</span>
+</div>
+<h2 data-i18n="impact_modal_title" id="modal-impact-title">نطاق التأثير الجغرافي الشامل ومصفوفة الإنذار المبكر</h2>
+<p class="modal-subtitle" data-i18n="ui_extra_17" id="modal-impact-subtitle">تحليل فيزيائي تفصيلي لانتشار الظاهرة وحساب المسافات الدقيقة وزمن الوصول التقديري (ETA) ومستوى الخطورة للمراكز الحضرية والموانئ والمطارات.</p>
+</div>
+<div class="modal-actions-right">
+<button class="modal-act-btn btn-csv" data-i18n-title="ui_attr_58" id="modal-download-csv-btn" title="تنزيل جدول البيانات بصيغة CSV المتوافقة مع Excel">
+<span>📥</span> <span data-i18n="download_csv_btn">تنزيل كـ CSV</span>
+</button>
+<button class="modal-act-btn btn-excel" data-i18n-title="ui_attr_59" id="modal-download-excel-btn" title="تنزيل مصنف بيانات Excel كامل">
+<span>📊</span> <span data-i18n="download_excel_btn">تنزيل Excel</span>
+</button>
+<button class="modal-act-btn btn-print" data-i18n-title="ui_attr_60" id="modal-print-table-btn" title="طباعة أو تصدير الجدول كـ PDF">
+<span>🖨️</span> <span data-i18n="print_table_btn">طباعة الجدول</span>
+</button>
+<button aria-label="إغلاق النافذة" class="modal-close-btn" data-i18n-aria-label="ui_attr_61" id="close-impact-modal">×</button>
+</div>
+</div>
+<div class="modal-action-box" id="modal-impact-action-box"></div>
+<div class="modal-tabs-row" role="tablist">
+<button class="modal-tab-pill active" data-i18n="impact_tab_local" id="modal-tab-local" type="button">المواقع الاستراتيجية المباشرة (Local Hubs)</button>
+<button class="modal-tab-pill" data-i18n="impact_tab_transboundary" id="modal-tab-transboundary" type="button">🇸🇦 التأثير الإقليمي العابر للحدود (المملكة والخليج العربي)</button>
+</div>
+<div class="modal-table-container">
+<table class="modal-impact-table" id="modal-impact-table">
+<thead>
+<tr>
+<th data-i18n="impact_col_name">المدينة / المنشأة الحيوية</th>
+<th data-i18n="impact_col_kind">نوع المنشأة / الدور</th>
+<th data-i18n="impact_col_coords">الإحداثيات الجغرافية WGS84</th>
+<th data-i18n="impact_col_dist">المسافة الدقيقة</th>
+<th data-i18n="impact_col_eta">زمن الوصول (ETA)</th>
+<th data-i18n="impact_col_threat">مستوى التهديد</th>
+<th data-i18n="impact_col_detail">التأثير الفيزيائي المتوقع والتوجيهات</th>
+</tr>
+</thead>
+<tbody id="modal-impact-tbody"></tbody>
+</table>
+</div>
+<div class="modal-impact-footer">
+<div class="footer-stats" id="modal-footer-stats"></div>
+<div class="footer-note" data-i18n="impact_modal_footer_note">
+      * البيانات مستندة إلى نماذج الحل العددي التفاضلي مع طبوغرافيا NOAA ETOPO 2022 وإحداثيات WGS84 Geodetic.
+    </div>
+</div>
+</dialog>
+<!-- Weather Forecast & Early Warning Radar Modal -->
+<dialog class="custom-feature-dialog" id="weather-modal">
+<div class="modal-head">
+<div class="modal-title-wrap">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+<span class="eyebrow">SYNOPTIC NUMERICAL WEATHER PREDICTION · ECMWF / WMO</span>
+<span class="alert-badge normal" id="weather-risk-badge">
+<span class="pulse-dot"></span>
+<strong id="weather-risk-status">NORMAL</strong>
+</span>
+</div>
+<h2 data-i18n="weather_modal_title">رادار التوقعات الجوية الحية ونظام الإنذار المبكر</h2>
+<p class="modal-subtitle" data-i18n="weather_modal_subtitle">تنبؤات عددية مستقاة عبر بروتوكولات WMO / ECMWF IFS لنماذج الأرصاد الجوية العالمية.</p>
+</div>
+<button aria-label="إغلاق" class="modal-close-btn" data-i18n-aria-label="ui_attr_62" id="close-weather-modal">×</button>
+</div>
+<div class="weather-selector-bar">
+<label data-i18n="ui_extra_18" for="weather-city-select" style="font-weight:600;font-size:13px;color:#94a3b8;">📍 اختر المدينة أو المنطقة:</label>
+<select class="weather-select" id="weather-city-select"></select>
+<button class="weather-sub-btn" data-i18n="ui_extra_19" data-i18n-title="ui_attr_63" id="weather-gps-btn" title="جلب الطقس لموقعي الحالي عبر GPS">🎯 موقعي الحالي</button>
+<button class="weather-sub-btn" data-i18n="ui_extra_20" data-i18n-title="ui_attr_64" id="weather-refresh-btn" title="تحديث البيانات">🔄 تحديث</button>
+</div>
+<div class="modal-action-box" id="weather-action-banner" style="margin-top:10px;"></div>
+<!-- Weather Metrics Grid -->
+<div class="weather-metrics-grid">
+<div class="w-card">
+<span class="w-label" data-i18n="ui_extra_21">درجة الحرارة</span>
+<span class="w-val" id="w-temp">— <i>°C</i></span>
+<span class="w-sub" data-i18n="ui_extra_22">مقياس سطحي (2m)</span>
+</div>
+<div class="w-card">
+<span class="w-label" data-i18n="ui_extra_23">الرطوبة النسبية</span>
+<span class="w-val" id="w-rh">— <i>%</i></span>
+<span class="w-sub" data-i18n="ui_extra_24">مؤشر جفاف التربة</span>
+</div>
+<div class="w-card">
+<span class="w-label" data-i18n="ui_extra_25">الضغط الجوي</span>
+<span class="w-val" id="w-press">— <i>hPa</i></span>
+<span class="w-sub" data-i18n="ui_extra_26">ضغط مستوى السطح</span>
+</div>
+<div class="w-card highlight">
+<span class="w-label" data-i18n="ui_extra_27">سرعة وهبات الرياح</span>
+<span class="w-val" id="w-wind">— <i>km/h</i></span>
+<span class="w-sub" data-i18n="ui_extra_28" id="w-wind-sub">هبات قصوى: — km/h</span>
+</div>
+<div class="w-card">
+<span class="w-label" data-i18n="ui_extra_29">اتجاه الرياح السائدة</span>
+<span class="w-val" id="w-dir">—</span>
+<span class="w-sub" data-i18n="ui_extra_30" id="w-dir-sub">زاوية السمت: —°</span>
+</div>
+<div class="w-card">
+<span class="w-label" data-i18n="ui_extra_31">مؤشر عدم الاستقرار (CAPE)</span>
+<span class="w-val" id="w-cape">— <i>J/kg</i></span>
+<span class="w-sub" data-i18n="ui_extra_32" id="w-cape-sub">طاقة السحب الركامية</span>
+</div>
+</div>
+<!-- Multi-Hazard Potential Cards -->
+<div class="hazard-diagnostics-row">
+<div class="diag-card" id="diag-dust-card">
+<div class="diag-header">
+<span class="diag-icon">⠿</span>
+<strong data-i18n="ui_extra_33">خطر العواصف الغبارية والرملية</strong>
+</div>
+<p class="diag-body" data-i18n="ui_extra_34" id="diag-dust-text">جاري تحليل سرعة الاحتكاك الحرج $u_*$ ومستوى الرطوبة...</p>
+</div>
+<div class="diag-card" id="diag-convective-card">
+<div class="diag-header">
+<span class="diag-icon">🌪️</span>
+<strong data-i18n="ui_extra_35">خطر الرياح العنيفة والتورنيدو</strong>
+</div>
+<p class="diag-body" data-i18n="ui_extra_36" id="diag-convective-text">جاري تقييم طاقة الحمل الحراري والانفجارات الهابطة...</p>
+</div>
+</div>
+<!-- Interactive 24-Hour Timeline Bar Chart -->
+<div class="timeline-container">
+<h4 data-i18n="ui_extra_37" style="margin:0 0 8px 0;font-size:12px;color:#94a3b8;">مخطط توقعات الرياح وهبات العواصف للـ 24 ساعة القادمة (ECMWF IFS):</h4>
+<div class="timeline-bars" id="weather-timeline-bars"></div>
+</div>
+<!-- Hero Run Simulation Button -->
+<div class="weather-footer-actions">
+<button class="primary weather-run-btn" id="simulate-weather-live-btn">
+<span class="btn-icon">🚀</span> <span data-i18n="simulate_weather_btn">تشغيل محاكاة فيزيائية 3D لهذه الحالة الجوية في المنصة ↗</span>
+</button>
+</div>
+</dialog>
+<!-- Historical Benchmark Ground-Truth Library Modal -->
+<dialog class="custom-feature-dialog" id="benchmarks-modal">
+<div class="modal-head">
+<div class="modal-title-wrap">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+<span class="eyebrow">OBSERVATIONAL GROUND TRUTH · SCIENTIFIC VERIFICATION CATALOG</span>
+<span class="modal-hazard-pill">8 BENCHMARK EVENTS</span>
+</div>
+<h2 data-i18n="benchmarks_modal_title">مكتبة الأحداث المرجعية التاريخية الموثقة</h2>
+<p class="modal-subtitle" data-i18n="benchmarks_modal_subtitle">قاعدة بيانات أحداث حقيقية معتمدة من USGS, NOAA, SGS, NCM لمطابقة نتائج المحاكاة بأجهزة الرصد الميداني.</p>
+</div>
+<button aria-label="إغلاق" class="modal-close-btn" data-i18n-aria-label="ui_attr_65" id="close-benchmarks-modal">×</button>
+</div>
+<div class="benchmarks-filter-bar">
+<button class="bm-filter-btn active" data-filter="all" data-i18n="ui_extra_38">الكل (All Events)</button>
+<button class="bm-filter-btn" data-filter="earthquake" data-i18n="ui_extra_39">زلزال (Earthquake)</button>
+<button class="bm-filter-btn" data-filter="tsunami" data-i18n="ui_extra_40">تسونامي (Tsunami)</button>
+<button class="bm-filter-btn" data-filter="cyclone" data-i18n="ui_extra_41">إعصار مداري (Cyclone)</button>
+<button class="bm-filter-btn" data-filter="dust" data-i18n="ui_extra_42">عاصفة رملية (Dust)</button>
+<button class="bm-filter-btn" data-filter="tornado" data-i18n="ui_extra_43">تورنيدو (Tornado)</button>
+</div>
+<div class="benchmarks-cards-grid" id="benchmarks-grid">
+<!-- Populated dynamically by app.js -->
+</div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/app.js?v=1.6.8" type="module"></script>
+</body></html>
