@@ -1,0 +1,14 @@
+{
+  "ocean": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_ocean.geojson",
+    "retrieved_date": "2026-11-01",
+    "sha256": "f9696a1337c746a0f6c8c13bc60d0f230d2ef8d105198d5657726c8f8e763fc2",
+    "license": "Natural Earth public domain"
+  },
+  "lakes": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson",
+    "retrieved_date": "2026-11-01",
+    "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+    "license": "Natural Earth public domain"
+  }
+}

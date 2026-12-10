@@ -1,0 +1,22 @@
+{
+  "bounds": [
+    44,
+    22,
+    49,
+    27
+  ],
+  "dem": "NOAA NCEI ETOPO 2022, ice-surface, 30 arc-second product",
+  "native_spacing_arcsec": 30,
+  "download_stride": 2,
+  "sample_spacing_arcsec": 60,
+  "vertical_datum": "EGM2008",
+  "urls": [
+    "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_30s.json?z%5B(22):2:(27)%5D%5B(44):2:(49)%5D"
+  ],
+  "retrieved_utc": "2026-11-01T14:28:38.959984+00:00",
+  "elevation_sha256": "4a201e8e44b5f57890768da6813d4f2634a6c7713702aab75857fe2e52145fa3",
+  "imagery": "NASA GIBS Blue Marble Shaded Relief / Bathymetry",
+  "imagery_available": true,
+  "imagery_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=BlueMarble_ShadedRelief_Bathymetry&SRS=EPSG%3A4326&BBOX=44%2C22%2C49%2C27&WIDTH=1200&HEIGHT=1200&FORMAT=image%2Fjpeg&STYLES=",
+  "imagery_sha256": "b293e46a6d8913146a426ddf0b26fb9166bd9ea42ec5596225a033983cb579ed"
+}
